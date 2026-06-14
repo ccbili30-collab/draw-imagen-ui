@@ -48,6 +48,28 @@ draw-imagen-ui/
     verify_html_mockup.sh
 ```
 
+## Backend Strategy
+
+This skill is intentionally backend-flexible.
+
+Preferred order:
+
+1. use the app-native image generation tool if the runtime already provides one
+2. for official OpenAI API users, prefer the official image-generation route
+3. use `codex-imagen2` only as a local helper for OpenAI-compatible APIs or proxies
+4. use other third-party providers only when explicitly requested or when the official/native route is unavailable
+
+That means this skill is not tied to one custom helper forever.
+
+### Official routes for API users
+
+For users working directly with official OpenAI APIs, the preferred routes are:
+
+- the `Responses API` with the built-in `image_generation` tool
+- the official `Images API`
+
+`codex-imagen2` is useful because it gives local users a script wrapper around that ecosystem, but it is not the conceptual center of the skill.
+
 ## How It Works
 
 At a high level, the skill teaches the agent to:
@@ -110,7 +132,7 @@ This repository supports two backend paths:
 
 ### Codex backend
 
-This repository is designed to use `codex-imagen2` by default inside Codex.
+This repository can use `codex-imagen2` as a local helper inside Codex.
 
 When `--provider codex` is used, `scripts/generate_image.py` expects this script to exist:
 
@@ -118,7 +140,7 @@ When `--provider codex` is used, `scripts/generate_image.py` expects this script
 ~/.codex/skills/codex-imagen2/scripts/codex_imagen2.py
 ```
 
-So in practice, for the default backend you should install the `codex-imagen2` skill separately.
+So in practice, if you want the local `--provider codex` helper path, install the `codex-imagen2` skill separately.
 
 ### ZenMux backend
 
@@ -160,6 +182,23 @@ The expected behavior is:
 3. it builds a measurable visual spec
 4. it reconstructs or generates using the right mode
 5. it compares and iterates
+
+## Official-First Recommendation
+
+If your environment already exposes official image generation, use that first.
+
+Examples:
+
+- a built-in image generation tool in the app/runtime
+- direct use of OpenAI `Responses API` image generation
+- direct use of the official OpenAI `Images API`
+
+Use this repository's scripts when you specifically need:
+
+- a reusable local wrapper
+- reference-image CLI flows
+- API/proxy debugging
+- OpenAI-compatible routing through your Codex config
 
 ## Core Concepts
 

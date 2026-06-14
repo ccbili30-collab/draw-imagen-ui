@@ -4,14 +4,21 @@ description: >
   Draw Imagen UI: generate UI mockups, reconstruct screenshots into software, and fill hard visual regions with generated image assets.
   Use for UI design, image generation, screenshot-to-frontend replication, HTML/CSS reconstruction, landing pages, app screens, and visual assets.
   Trigger on requests to generate images, draw UI, design UI, create mockups, recreate screenshots as HTML/frontend code, or when another skill needs image generation.
-  In this Codex environment, use codex-imagen2 as the default backend.
+  Prefer official image-generation routes first. Use app-native image tools or official OpenAI image generation when available. Use codex-imagen2 only as a general API/proxy fallback.
 ---
 
 # Draw Imagen UI Skill
 
-Use `codex-imagen2` as the default image backend in this Codex environment. It uses the active Codex OpenAI-compatible API configuration and supports reference images, frame locking, UI replication prompts, and aspect-ratio presets.
+Prefer the official route first:
 
-Use ZenMux only when the user explicitly asks for it, when Codex image generation fails, or when comparing provider behavior. ZenMux remains available through `--provider zenmux`. Default provider: `codex`.
+1. If the runtime has a built-in image generation tool, use that first.
+2. If the user is building with official OpenAI APIs, prefer the official image-generation route:
+   - the `Responses API` with the built-in `image_generation` tool
+   - or the official `Images API`
+3. Use `codex-imagen2` only when the user wants a local script, their own API/proxy path, debugging help, or the native image tool is unavailable.
+4. Use ZenMux only when the user explicitly asks for it, when official/native routes fail, or when comparing provider behavior.
+
+This skill is meant to be backend-flexible. It should not assume one specific helper skill is always installed.
 
 ## Required First Step For UI Replication
 
@@ -163,6 +170,15 @@ Two useful prompt modes:
 - Analogy mode for creative exploration: describe what the product should feel like.
 - Checklist mode for stable implementation: list required information and constraints.
 
+## Backend Preference
+
+When choosing how to generate images:
+
+- Official app-native image tool: first choice when available
+- Official OpenAI image generation: preferred for API users
+- `codex-imagen2`: local script fallback for OpenAI-compatible APIs and proxies
+- ZenMux: optional fallback/provider comparison path
+
 ## Commands
 
 Windows entry point:
@@ -209,6 +225,8 @@ output_path=<path>
 | `--ref` | Extra reference image path, repeatable | none |
 | `--name` | Output file name | auto |
 | `-o` | Custom output directory | provider default |
+
+For official or OpenAI-compatible API users, `codex` is the generic local-script path.
 
 API key lookup for ZenMux, when used:
 
